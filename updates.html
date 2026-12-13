@@ -35,9 +35,22 @@
     -->
 
     <article class="post upcoming">
+      <h3>Week 8 update</h3>
+      <div class="date">Coming Fri 18 Dec 2026</div>
+      <p>The next update comes after the minimum viable product and the fourth progress meeting.</p>
+    </article>
+
+    <article class="post">
       <h3>Week 6 update</h3>
-      <div class="date">Coming Fri 4 Dec 2026</div>
-      <p>The next update comes with the mid-demo to our advisor.</p>
+      <div class="date">Sun 13 Dec 2026</div>
+      <p><b>Done:</b> a scan now goes through the AI triage to the review screen on its own, and we showed it at the mid-demo to our advisor on Wed 2 Dec, after a full run-through on PyGoat, WebGoat and Juice Shop the day before.</p>
+      <ul>
+        <li>Riad added the text-similarity and AI steps to deduplication, and built the false-positive check and the severity scoring: a model reads the code around each finding, decides whether it is a real problem, and gives it a CVSS v4.0 score with a reason for each metric. On the OWASP Benchmark, the check removed 103 of 117 false positives in Python and kept all 239 real ones, and in Java it removed 646 of 698 and kept 1,359 of 1,375, for about US$6 per language.</li>
+        <li>Daniyal finished the pilot run, which chose the two models Sieve uses for triage. He also built the report service, which drafts a report for an approved finding and exports it as Markdown only after a person approves both the finding and the text, with the API endpoints the web app uses for it.</li>
+        <li>Ali labeled the data for the evaluation: 100 Juice Shop findings marked true or false positive, so the false-positive check is also measured on JavaScript and TypeScript, and 1,988 findings of PyGoat, WebGoat and Juice Shop grouped by hand into 263 duplicate groups, so deduplication can be scored. He also redesigned the review screen and fixed the SpotBugs build step so that Sieve's own runner can scan the Java Benchmark.</li>
+        <li>Furkan connected the scan to the triage and the review: the worker starts triage when a scan ends, and the review queue follows the run, its cost against its budget, and the verdicts as they are saved. He added the report preview, where a report is drafted, edited, approved and exported, with Export disabled until both the finding and the text are approved, and prepared the usability test of the review screen: 20 findings with known answers, the tasks and the questionnaire.</li>
+      </ul>
+      <p><b>Next:</b> the minimum viable product for Fri 11 Dec, a PyGoat scan started from the web app going through triage and review to an exported report, with the design documents brought in line with it. Then the evaluation: Riad runs the second model on both Benchmarks and compares the severity scores with published CVEs, Ali measures deduplication against DefectDojo, Daniyal runs the report experiments, and Furkan runs the usability test with students outside the team.</p>
     </article>
 
     <article class="post">
